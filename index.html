@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid Mubarak — from inZi ❤💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #020817;
+      --navy-900: #0a1628;
+      --navy-800: #0f2040;
+      --navy-700: #1a3058;
+      --navy-600: #1e3a6e;
+      --gold-400: #f5c842;
+      --gold-500: #e6b800;
+      --gold-300: #fad96a;
+      --gold-200: #fde89a;
+      --gold-glow: rgba(245,200,66,0.35);
+      --cream: #fdf6e3;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy-950);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    ::selection { background: var(--gold-500); color: var(--navy-950); }
+
+    /* ── Cursor ── */
+    .cursor {
+      position: fixed; width: 12px; height: 12px;
+      background: var(--gold-400); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transition: transform .15s ease; mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed; width: 36px; height: 36px;
+      border: 1.5px solid var(--gold-400); border-radius: 50%;
+      pointer-events: none; z-index: 9998; opacity: .6;
+    }
+
+    /* ── Progress bar ── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0;
+      background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+      z-index: 1000; transition: width .1s linear;
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    /* ── Reveal ── */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity .8s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: .1s !important; }
+    .d2 { transition-delay: .25s !important; }
+    .d3 { transition-delay: .4s !important; }
+    .d4 { transition-delay: .55s !important; }
+    .d5 { transition-delay: .7s !important; }
+
+    /* ── Keyframes ── */
+    @keyframes lanternFloat {
+      0%,100% { transform: translateY(0) rotateZ(-4deg); }
+      50%      { transform: translateY(-22px) rotateZ(4deg); }
+    }
+    @keyframes lanternSway {
+      0%,100% { transform: rotateZ(-6deg) translateY(0); }
+      50%     { transform: rotateZ(6deg) translateY(-10px); }
+    }
+    @keyframes glowPulse {
+      0%,100% { box-shadow: 0 0 30px 10px rgba(245,200,66,.3), 0 0 60px 20px rgba(230,184,0,.15); }
+      50%     { box-shadow: 0 0 50px 20px rgba(245,200,66,.55), 0 0 100px 40px rgba(230,184,0,.25); }
+    }
+    @keyframes flicker {
+      0%,100% { opacity:1; transform:scaleX(1) scaleY(1); }
+      25%     { opacity:.85; transform:scaleX(.9) scaleY(1.1); }
+      50%     { opacity:.95; transform:scaleX(1.05) scaleY(.95); }
+      75%     { opacity:.8; transform:scaleX(.95) scaleY(1.05); }
+    }
+    @keyframes starTwinkle {
+      0%,100% { opacity:.2; transform:scale(1); }
+      50%     { opacity:1;  transform:scale(1.4); }
+    }
+    @keyframes moonGlow {
+      0%,100% { box-shadow: 0 0 40px 15px rgba(245,200,66,.2), 0 0 80px 30px rgba(245,200,66,.08); }
+      50%     { box-shadow: 0 0 60px 25px rgba(245,200,66,.35), 0 0 120px 50px rgba(245,200,66,.12); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes borderGlow {
+      0%,100% { border-color: rgba(245,200,66,.3); }
+      50%     { border-color: rgba(245,200,66,.8); }
+    }
+    @keyframes petals {
+      0%   { transform: translateY(-20px) rotate(0deg);   opacity:0; }
+      10%  { opacity:1; }
+      90%  { opacity:.6; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity:0; }
+    }
+    @keyframes fadeInDown {
+      from { opacity:0; transform:translateY(-20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── Shimmer text ── */
+    .shimmer-text {
+      background: linear-gradient(90deg,var(--gold-300) 0%,var(--gold-400) 25%,#fff8e1 50%,var(--gold-400) 75%,var(--gold-300) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shimmer 4s linear infinite;
+    }
+    .shimmer-name {
+      background: linear-gradient(135deg,var(--gold-200) 0%,var(--gold-400) 25%,#fff8e1 50%,var(--gold-500) 75%,var(--gold-300) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shimmer 5s linear infinite;
+    }
+    .shimmer-inline {
+      background: linear-gradient(90deg,var(--gold-300),#fff8e1,var(--gold-400),var(--gold-300));
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shimmer 3s linear infinite;
+    }
+
+    /* ── Gold divider ── */
+    .gold-divider {
+      height: 1px; margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+    }
+
+    /* ── Card hover ── */
+    .card-hover { transition: transform .4s cubic-bezier(.4,0,.2,1), box-shadow .4s; }
+    .card-hover:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 24px 48px -12px rgba(245,200,66,.2); }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:500;
+      padding: 16px 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all .4s;
+    }
+    nav.scrolled {
+      background: rgba(2,8,23,.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(245,200,66,.1);
+    }
+    .nav-logo {
+      font-family: 'Cinzel Decorative', serif; font-size: .85rem;
+      letter-spacing: .2em; color: var(--gold-400); cursor: none; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: clamp(14px,3vw,40px); }
+    .nav-link {
+      position: relative; background: none; border: none; padding: 4px 0;
+      font-family: 'Cormorant Garamond', serif; font-size: .9rem;
+      letter-spacing: .15em; color: rgba(253,246,227,.7);
+      text-transform: uppercase; cursor: none; transition: color .3s;
+    }
+    .nav-link::after {
+      content:''; position:absolute; bottom:-3px; left:0;
+      width:0; height:1px; background:var(--gold-400); transition: width .3s;
+    }
+    .nav-link:hover { color: var(--gold-400); }
+    .nav-link:hover::after { width:100%; }
+
+    /* ── Lantern ── */
+    .lantern-wrap { position:relative; display:inline-block; }
+    .lantern-string { width:2px; background:rgba(245,200,66,.5); margin:0 auto; }
+    .lantern-body {
+      border-radius: 40% 40% 50% 50% / 30% 30% 50% 50%;
+      position:relative; overflow:hidden; animation: glowPulse 2.5s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    .lantern-highlight {
+      position:absolute; top:12%; left:18%; width:28%; height:45%;
+      border-radius:50%; background:rgba(255,255,255,.25); filter:blur(4px); transform:rotate(-20deg);
+    }
+    .lantern-line-h { position:absolute; left:0; right:0; height:1px; background:rgba(180,80,0,.4); }
+    .lantern-line-v { position:absolute; top:0; bottom:0; width:1px; background:rgba(180,80,0,.3); }
+    .lantern-flame {
+      position:absolute; bottom:10%; left:50%; transform:translateX(-50%);
+      background:radial-gradient(ellipse at 50% 80%,#fff 0%,#ffe066 30%,#ff8c00 70%,transparent 100%);
+      border-radius:50% 50% 30% 30%; animation:flicker .8s ease-in-out infinite; filter:blur(1px);
+    }
+    .lantern-cap { border-radius:0 0 30% 30%; margin:0 auto; box-shadow:0 4px 12px rgba(245,150,0,.3); }
+    .lantern-tassel-wrap { display:flex; justify-content:center; }
+    .lantern-tassel { border-radius:2px; animation:lanternSway ease-in-out infinite; }
+
+    /* ── Moon ── */
+    .moon-wrap { position:relative; border-radius:50%; animation:moonGlow 3s ease-in-out infinite; }
+    .moon-body { position:absolute; inset:0; border-radius:50%; background:var(--gold-300); }
+    .moon-shadow { position:absolute; border-radius:50%; background:var(--navy-900); }
+    .moon-star { position:absolute; color:var(--gold-300); animation:starTwinkle 2s ease-in-out infinite; }
+
+    /* ── Ornamental divider ── */
+    .orn-divider { display:flex; align-items:center; gap:16px; margin:24px 0; }
+    .orn-line { flex:1; height:1px; }
+    .orn-line-l { background:linear-gradient(90deg,transparent,rgba(245,200,66,.4)); }
+    .orn-line-r { background:linear-gradient(90deg,rgba(245,200,66,.4),transparent); }
+    .orn-stars { color:var(--gold-400); font-size:1.2rem; letter-spacing:8px; }
+
+    /* ── Sections ── */
+    section { position:relative; overflow:hidden; }
+
+    /* ── Pattern overlay ── */
+    .pattern-overlay {
+      position:absolute; inset:0; pointer-events:none;
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 60%, var(--navy-950) 100%),
+        repeating-linear-gradient(60deg, transparent, transparent 20px, rgba(245,200,66,.03) 20px, rgba(245,200,66,.03) 21px),
+        repeating-linear-gradient(-60deg, transparent, transparent 20px, rgba(245,200,66,.03) 20px, rgba(245,200,66,.03) 21px);
+    }
+
+    /* ── Grids ── */
+    .traditions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; }
+    .wishes-grid    { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; }
+    .greeting-grid  { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:60px; align-items:center; }
+    .prayer-triple  { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px; }
+    @media(max-width:600px){
+      .prayer-triple  { grid-template-columns:1fr 1fr; }
+      .nav-links      { display:none; }
+    }
+
+    /* ── Falling petals ── */
+    .petal {
+      position:fixed; border-radius:50% 0 50% 0;
+      border:1px solid rgba(245,200,66,.3);
+      animation: petals linear infinite; pointer-events:none; z-index:5;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position:relative; background:var(--navy-950);
+      border-top:1px solid rgba(245,200,66,.1); overflow:hidden; padding:0 5vw;
+    }
+    .footer-top-line {
+      height:2px;
+      background:linear-gradient(90deg,transparent 0%,var(--gold-500) 30%,var(--gold-300) 50%,var(--gold-500) 70%,transparent 100%);
+    }
+    .footer-glow {
+      position:absolute; top:0; left:50%; transform:translateX(-50%);
+      width:600px; height:200px;
+      background:radial-gradient(ellipse,rgba(245,200,66,.07) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .footer-inner {
+      position:relative; z-index:5; max-width:900px; margin:0 auto;
+      padding:64px 0 48px; text-align:center;
+      display:flex; flex-direction:column; align-items:center; gap:28px;
+    }
+    .footer-name {
+      font-family:'Cinzel Decorative',serif; font-size:clamp(2.8rem,8vw,5rem);
+      font-weight:900; letter-spacing:.12em; line-height:1;
+      filter:drop-shadow(0 0 20px rgba(245,200,66,.4));
+    }
+    .footer-underline {
+      position:relative; height:3px; margin-top:6px;
+      background:linear-gradient(90deg,transparent,var(--gold-400),var(--gold-200),var(--gold-400),transparent);
+      border-radius:2px;
+    }
+    .footer-underline-diamond {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      color:var(--gold-300); font-size:.7rem; background:var(--navy-950); padding:0 8px;
+    }
+    .footer-tagline {
+      font-family:'Cormorant Garamond',serif; font-size:clamp(.85rem,2vw,1.05rem);
+      font-style:italic; color:rgba(253,246,227,.55); letter-spacing:.15em;
+      max-width:500px; line-height:1.7;
+    }
+    .footer-bottom {
+      display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+      gap:8px 24px; color:rgba(245,200,66,.35); font-size:.72rem;
+      letter-spacing:.3em; text-transform:uppercase;
+    }
+
+    /* ── Responsive ── */
+    @media(max-width:640px){
+      .hero-title  { font-size:clamp(2.5rem,12vw,4rem) !important; }
+    }
+    @media(min-width:1800px){
+      .hero-title  { font-size:clamp(5rem,6vw,8rem) !important; }
+      .sec-wrap    { max-width:1600px !important; }
+    }
+
+    /* ── From inZi pill ── */
+    .inzi-pill {
+      margin-top:36px; display:inline-flex; align-items:center; gap:14px;
+      border:1px solid rgba(245,200,66,.25); border-radius:50px;
+      padding:10px 28px; background:rgba(15,32,64,.6); backdrop-filter:blur(8px);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor"    id="cur-dot"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Falling petals (injected by JS) -->
+<div id="petals-layer"></div>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav id="main-nav">
+  <a class="nav-logo" onclick="scrollTo('hero')">✦ EID MUBARAK</a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="scrollTo('hero')">Home</button>
+    <button class="nav-link" onclick="scrollTo('greeting')">Greeting</button>
+    <button class="nav-link" onclick="scrollTo('traditions')">Traditions</button>
+    <button class="nav-link" onclick="scrollTo('prayer')">Prayer</button>
+    <button class="nav-link" onclick="scrollTo('wishes')">Wishes</button>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 0%,var(--navy-700) 0%,var(--navy-900) 40%,var(--navy-950) 100%);padding:0 5vw;">
+
+  <div class="pattern-overlay"></div>
+  <div class="stars-layer" id="stars-hero"></div>
+
+  <!-- Side lanterns -->
+  <div id="lantern-hl" style="position:absolute;left:5%;top:15%;z-index:2;"></div>
+  <div id="lantern-hr" style="position:absolute;right:6%;top:20%;z-index:2;"></div>
+  <div id="lantern-hbl" style="position:absolute;left:12%;bottom:20%;z-index:2;"></div>
+  <div id="lantern-hbr" style="position:absolute;right:15%;bottom:25%;z-index:2;"></div>
+
+  <!-- Moon -->
+  <div id="moon-hero" style="position:absolute;top:8%;right:10%;z-index:3;opacity:.9;"></div>
+
+  <!-- Content -->
+  <div style="position:relative;z-index:10;text-align:center;max-width:900px;">
+    <!-- Urdu -->
+    <div class="reveal" id="h1">
+      <span style="font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(1.4rem,4vw,2.4rem);
+        color:var(--gold-300);display:block;direction:rtl;letter-spacing:.05em;opacity:.9;margin-bottom:8px;">
+        عید مبارک
+      </span>
+    </div>
+    <!-- Main title -->
+    <div class="reveal d2" id="h2">
+      <h1 class="hero-title shimmer-text" style="font-family:'Cinzel Decorative',serif;
+        font-size:clamp(3.5rem,9vw,7rem);font-weight:900;line-height:1.05;margin-bottom:12px;letter-spacing:.04em;">
+        EID MUBARAK
+      </h1>
+    </div>
+    <!-- Subtitle -->
+    <div class="reveal d3" id="h3">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.5rem);
+        font-weight:300;font-style:italic;color:rgba(253,246,227,.75);letter-spacing:.2em;margin-bottom:16px;">
+        May blessings rain upon you like stars illuminate the night
+      </p>
+      <!-- From inZi -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;">
+        <span style="color:rgba(245,200,66,.45);font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;">with love from</span>
+        <span class="shimmer-text" style="font-family:'Cinzel Decorative',serif;font-size:clamp(1.1rem,3vw,1.6rem);letter-spacing:.15em;">inZi</span>
+      </div>
+      <div class="orn-divider" style="max-width:400px;margin:0 auto 20px;">
+        <div class="orn-line orn-line-l"></div>
+        <span class="orn-stars">✦ ✦ ✦</span>
+        <div class="orn-line orn-line-r"></div>
+      </div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(.85rem,1.5vw,1rem);
+        color:rgba(245,200,66,.6);letter-spacing:.35em;text-transform:uppercase;margin-top:24px;">
+        Scroll to begin your journey ↓
+      </p>
+    </div>
+  </div>
+
+  <!-- Bottom fade -->
+  <div style="position:absolute;bottom:0;left:0;right:0;height:200px;
+    background:linear-gradient(0deg,var(--navy-950) 0%,transparent 100%);z-index:4;"></div>
+</section>
+
+<!-- ══════════════ GREETING ══════════════ -->
+<section id="greeting" style="min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,var(--navy-950) 0%,var(--navy-900) 50%,var(--navy-800) 100%);
+  padding:100px 5vw;overflow:hidden;">
+
+  <div class="stars-layer" id="stars-greeting"></div>
+
+  <!-- Corner ornaments -->
+  <div style="position:absolute;top:60px;left:40px;color:rgba(245,200,66,.2);font-size:2.5rem;z-index:1;">✦</div>
+  <div style="position:absolute;top:60px;right:40px;color:rgba(245,200,66,.2);font-size:2.5rem;z-index:1;">✦</div>
+  <div style="position:absolute;bottom:60px;left:40px;color:rgba(245,200,66,.2);font-size:2.5rem;z-index:1;">✦</div>
+  <div style="position:absolute;bottom:60px;right:40px;color:rgba(245,200,66,.2);font-size:2.5rem;z-index:1;">✦</div>
+
+  <div class="sec-wrap" style="position:relative;z-index:5;max-width:1100px;width:100%;">
+    <div class="greeting-grid">
+      <!-- Left -->
+      <div>
+        <div class="reveal" id="g1">
+          <p style="color:var(--gold-400);font-size:.8rem;letter-spacing:.4em;text-transform:uppercase;margin-bottom:16px;">
+            The Sacred Celebration
+          </p>
+        </div>
+        <div class="reveal d1" id="g2">
+          <h2 style="font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5vw,3.5rem);
+            color:var(--gold-300);line-height:1.2;margin-bottom:24px;">
+            A Day of<br>Joy &amp; Gratitude
+          </h2>
+        </div>
+        <div class="reveal d2" id="g3">
+          <p style="color:rgba(253,246,227,.8);font-size:1.15rem;line-height:1.9;margin-bottom:20px;font-weight:300;">
+            Eid al-Fitr marks the end of Ramadan, the holy month of fasting. It is a time of immense gratitude, spiritual renewal, and joyous celebration shared with beloved family and friends.
+          </p>
+          <p style="color:rgba(253,246,227,.7);font-size:1.05rem;line-height:1.9;font-weight:300;font-style:italic;">
+            The word "Eid" means "festival" or "feast" in Arabic — a beautiful reminder of the divine blessings showered upon us through prayer and sacrifice.
+          </p>
+        </div>
+      </div>
+      <!-- Right card -->
+      <div class="reveal d3" id="g4">
+        <div class="card-hover" style="background:linear-gradient(135deg,rgba(15,32,64,.9) 0%,rgba(26,48,88,.8) 100%);
+          border:1px solid rgba(245,200,66,.2);border-radius:24px;padding:clamp(28px,5vw,48px);
+          text-align:center;backdrop-filter:blur(10px);animation:borderGlow 3s ease-in-out infinite;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;
+            background:linear-gradient(90deg,transparent,var(--gold-400),transparent);"></div>
+          <div id="moon-greeting" style="display:flex;justify-content:center;margin-bottom:28px;"></div>
+          <div style="font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(1.5rem,4vw,2.2rem);
+            color:var(--gold-300);direction:rtl;margin-bottom:16px;line-height:2;">
+            تَقَبَّلَ اللَّهُ مِنَّا وَمِنكُم
+          </div>
+          <p style="color:rgba(245,200,66,.7);font-size:.85rem;letter-spacing:.1em;margin-bottom:20px;">
+            "May Allah accept from us and from you"
+          </p>
+          <div class="orn-divider">
+            <div class="orn-line orn-line-l"></div>
+            <span class="orn-stars">✦ ✦ ✦</span>
+            <div class="orn-line orn-line-r"></div>
+          </div>
+          <p style="color:rgba(253,246,227,.85);font-size:1.05rem;font-style:italic;line-height:1.8;font-weight:300;margin-top:8px;">
+            May your home overflow with laughter, love, and the sweet fragrance of oud.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TRADITIONS ══════════════ -->
+<section id="traditions" style="min-height:100vh;
+  background:linear-gradient(180deg,var(--navy-800) 0%,var(--navy-900) 100%);
+  padding:100px 5vw;overflow:hidden;">
+
+  <div class="stars-layer" id="stars-trad"></div>
+  <div id="lantern-tl" style="position:absolute;right:3%;top:10%;z-index:2;opacity:.6;"></div>
+  <div id="lantern-tb" style="position:absolute;left:2%;bottom:15%;z-index:2;opacity:.5;"></div>
+
+  <div class="sec-wrap" style="max-width:1200px;margin:0 auto;position:relative;z-index:5;">
+    <!-- Header -->
+    <div class="reveal" id="th" style="text-align:center;margin-bottom:72px;">
+      <p style="color:var(--gold-400);font-size:.8rem;letter-spacing:.45em;text-transform:uppercase;margin-bottom:16px;">Sacred Customs</p>
+      <h2 style="font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--gold-300);margin-bottom:20px;">
+        Traditions of Eid
+      </h2>
+      <div class="gold-divider" style="width:200px;"></div>
+    </div>
+    <!-- Cards -->
+    <div class="traditions-grid" id="trad-grid"></div>
+  </div>
+</section>
+
+<!-- ══════════════ PRAYER ══════════════ -->
+<section id="prayer" style="min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 50%,var(--navy-700) 0%,var(--navy-900) 60%,var(--navy-950) 100%);
+  padding:100px 5vw;overflow:hidden;">
+
+  <div class="stars-layer" id="stars-prayer"></div>
+  <div id="lantern-bg-prayer" style="position:absolute;inset:0;z-index:1;pointer-events:none;"></div>
+
+  <div style="position:relative;z-index:5;text-align:center;max-width:800px;">
+    <!-- Arch -->
+    <div class="reveal" id="p1" style="margin-bottom:40px;">
+      <div style="display:inline-block;border:2px solid rgba(245,200,66,.3);border-bottom:none;
+        border-radius:120px 120px 0 0;padding:32px 60px 0;position:relative;">
+        <div id="moon-prayer" style="position:absolute;top:12px;left:50%;transform:translateX(-50%);"></div>
+        <div style="padding-top:70px;">
+          <span style="color:var(--gold-400);font-size:.75rem;letter-spacing:.45em;text-transform:uppercase;">A Humble Prayer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d2" id="p2">
+      <h2 style="font-family:'Cinzel Decorative',serif;font-size:clamp(1.8rem,5vw,3rem);
+        color:var(--gold-300);margin-bottom:32px;line-height:1.3;">
+        May Allah's Blessings<br>Illuminate Your Path
+      </h2>
+      <div style="font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(1.5rem,4vw,2.5rem);
+        color:var(--gold-200);direction:rtl;margin-bottom:28px;line-height:2.2;
+        text-shadow:0 0 20px rgba(245,200,66,.3);">
+        اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي
+      </div>
+      <p style="color:rgba(245,200,66,.65);font-size:.9rem;letter-spacing:.08em;font-style:italic;margin-bottom:40px;">
+        "O Allah, You are Forgiving and love forgiveness, so forgive me"
+      </p>
+      <div class="orn-divider" style="max-width:400px;margin:0 auto;">
+        <div class="orn-line orn-line-l"></div>
+        <span class="orn-stars">✦ ✦ ✦</span>
+        <div class="orn-line orn-line-r"></div>
+      </div>
+    </div>
+
+    <div class="reveal d3" id="p3">
+      <div class="prayer-triple">
+        <div style="border:1px solid rgba(245,200,66,.2);border-radius:16px;padding:24px 12px;
+          background:rgba(15,32,64,.5);backdrop-filter:blur(6px);text-align:center;">
+          <div style="font-family:'Noto Nastaliq Urdu',serif;font-size:1.4rem;color:var(--gold-400);direction:rtl;margin-bottom:8px;">السَّلَام</div>
+          <div style="font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(253,246,227,.6);">Peace</div>
+        </div>
+        <div style="border:1px solid rgba(245,200,66,.2);border-radius:16px;padding:24px 12px;
+          background:rgba(15,32,64,.5);backdrop-filter:blur(6px);text-align:center;">
+          <div style="font-family:'Noto Nastaliq Urdu',serif;font-size:1.4rem;color:var(--gold-400);direction:rtl;margin-bottom:8px;">الرَّحْمَة</div>
+          <div style="font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(253,246,227,.6);">Mercy</div>
+        </div>
+        <div style="border:1px solid rgba(245,200,66,.2);border-radius:16px;padding:24px 12px;
+          background:rgba(15,32,64,.5);backdrop-filter:blur(6px);text-align:center;">
+          <div style="font-family:'Noto Nastaliq Urdu',serif;font-size:1.4rem;color:var(--gold-400);direction:rtl;margin-bottom:8px;">البَرَكَات</div>
+          <div style="font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(253,246,227,.6);">Blessings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WISHES ══════════════ -->
+<section id="wishes" style="min-height:100vh;
+  background:linear-gradient(180deg,var(--navy-950) 0%,var(--navy-900) 50%,var(--navy-800) 100%);
+  padding:100px 5vw 140px;overflow:hidden;">
+
+  <div class="stars-layer" id="stars-wishes"></div>
+  <div id="lantern-wishes-cluster" style="position:absolute;top:5%;left:50%;transform:translateX(-50%);
+    display:flex;gap:40px;z-index:2;"></div>
+
+  <div class="sec-wrap" style="max-width:1100px;margin:0 auto;position:relative;z-index:5;">
+    <div class="reveal" id="wh" style="text-align:center;margin-bottom:72px;">
+      <p style="color:var(--gold-400);font-size:.8rem;letter-spacing:.45em;text-transform:uppercase;margin-bottom:16px;">With All Our Love</p>
+      <h2 style="font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--gold-300);margin-bottom:20px;">
+        Heartfelt Wishes
+      </h2>
+      <div class="gold-divider" style="width:200px;"></div>
+    </div>
+
+    <div class="wishes-grid" id="wishes-grid"></div>
+
+    <!-- Final blessing -->
+    <div style="text-align:center;margin-top:80px;">
+      <div class="orn-divider"><div class="orn-line orn-line-l"></div><span class="orn-stars">✦ ✦ ✦</span><div class="orn-line orn-line-r"></div></div>
+      <div style="margin-top:48px;font-family:'Cinzel Decorative',serif;
+        font-size:clamp(1.5rem,4vw,2.5rem);color:var(--gold-400);">
+        ✦ Eid Mubarak ✦
+      </div>
+      <div style="font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(1.2rem,3vw,1.8rem);
+        color:var(--gold-300);direction:rtl;margin-top:16px;opacity:.8;">
+        كُلُّ عَامٍ وَأَنتُم بِخَيْر
+      </div>
+      <p style="color:rgba(245,200,66,.55);font-size:.85rem;margin-top:8px;font-style:italic;">
+        "May you be well every year"
+      </p>
+      <!-- From inZi pill -->
+      <div style="display:flex;justify-content:center;margin-top:36px;">
+        <div class="inzi-pill">
+          <span style="color:rgba(245,200,66,.5);font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;">from</span>
+          <span class="shimmer-inline" style="font-family:'Cinzel Decorative',serif;font-size:1.3rem;letter-spacing:.2em;">inZi</span>
+          <span style="color:rgba(245,200,66,.5);font-size:.8rem;">✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-top-line"></div>
+  <div class="footer-glow"></div>
+  <div class="stars-layer" id="stars-footer"></div>
+
+  <div class="footer-inner reveal" id="footer-reveal">
+    <!-- Lanterns + Moon row -->
+    <div style="display:flex;align-items:flex-end;gap:32px;" id="footer-lanterns"></div>
+
+    <!-- Name signature -->
+    <div style="position:relative;">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <span style="color:rgba(245,200,66,.3);font-size:2rem;font-family:serif;">❮</span>
+        <div>
+          <div class="footer-name shimmer-name">inZi</div>
+          <div class="footer-underline">
+            <div class="footer-underline-diamond">✦</div>
+          </div>
+        </div>
+        <span style="color:rgba(245,200,66,.3);font-size:2rem;font-family:serif;">❯</span>
+      </div>
+    </div>
+
+    <!-- Tagline -->
+    <p class="footer-tagline">
+      Sending warmth, light &amp; love to every soul celebrating this blessed day
+    </p>
+
+    <div class="orn-divider" style="width:100%;max-width:500px;">
+      <div class="orn-line orn-line-l"></div>
+      <span class="orn-stars">✦ ✦ ✦</span>
+      <div class="orn-line orn-line-r"></div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="footer-bottom">
+      <span>✦ Eid al-Fitr <span id="footer-year"></span></span>
+      <span style="opacity:.3;">|</span>
+      <span>Crafted with love by
+        <span style="color:var(--gold-400);font-family:'Cinzel Decorative',serif;font-size:.75rem;">inZi</span>
+      </span>
+      <span style="opacity:.3;">|</span>
+      <span>تَقَبَّلَ اللَّهُ مِنَّا وَمِنكُم ✦</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Helpers ──────────────────────────────────────────────────────────────────
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function rand(min, max) { return Math.random() * (max - min) + min; }
+
+// ── Cursor ───────────────────────────────────────────────────────────────────
+const dot  = document.getElementById('cur-dot');
+const ring = document.getElementById('cur-ring');
+const pos  = { x: 0, y: 0 };
+const rPos = { x: 0, y: 0 };
+
+document.addEventListener('mousemove', e => {
+  pos.x = e.clientX; pos.y = e.clientY;
+  dot.style.left = e.clientX - 6 + 'px';
+  dot.style.top  = e.clientY - 6 + 'px';
+});
+(function animRing() {
+  rPos.x += (pos.x - rPos.x) * 0.12;
+  rPos.y += (pos.y - rPos.y) * 0.12;
+  ring.style.left = rPos.x - 18 + 'px';
+  ring.style.top  = rPos.y - 18 + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+// ── Progress bar ─────────────────────────────────────────────────────────────
+const pb = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const total = document.body.scrollHeight - window.innerHeight;
+  pb.style.width = (total > 0 ? window.scrollY / total * 100 : 0) + '%';
+}, { passive: true });
+
+// ── Nav scroll style ─────────────────────────────────────────────────────────
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── Scroll reveal ────────────────────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revObs.observe(el));
+
+// ── Year ─────────────────────────────────────────────────────────────────────
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+// ── Star field generator ─────────────────────────────────────────────────────
+function makeStars(containerId, count = 100) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  for (let i = 0; i < count; i++) {
+    const d = document.createElement('div');
+    const size = rand(0.5, 3);
+    Object.assign(d.style, {
+      position: 'absolute',
+      left: rand(0,100) + '%',
+      top:  rand(0,100) + '%',
+      width:  size + 'px',
+      height: size + 'px',
+      borderRadius: '50%',
+      background: i % 7 === 0 ? 'var(--gold-300)' : '#fff',
+      animation: `starTwinkle ${rand(2,5)}s ${rand(0,5)}s ease-in-out infinite`,
+    });
+    container.appendChild(d);
+  }
+}
+makeStars('stars-hero',     150);
+makeStars('stars-greeting',  60);
+makeStars('stars-trad',      50);
+makeStars('stars-prayer',    80);
+makeStars('stars-wishes',   100);
+makeStars('stars-footer',    35);
+
+// ── Crescent Moon builder ─────────────────────────────────────────────────────
+function makeMoon(containerId, size = 100) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'moon-wrap';
+  wrap.style.width  = size + 'px';
+  wrap.style.height = size + 'px';
+
+  const body = document.createElement('div');
+  body.className = 'moon-body';
+
+  const shadow = document.createElement('div');
+  shadow.className = 'moon-shadow';
+  Object.assign(shadow.style, {
+    top: '5%', left: '20%',
+    width: '90%', height: '90%',
+  });
+
+  const star = document.createElement('div');
+  star.className = 'moon-star';
+  star.textContent = '✦';
+  Object.assign(star.style, {
+    top: '22%', right: '8%',
+    fontSize: size * 0.22 + 'px',
+  });
+
+  wrap.appendChild(body);
+  wrap.appendChild(shadow);
+  wrap.appendChild(star);
+  c.appendChild(wrap);
+}
+makeMoon('moon-hero',     100);
+makeMoon('moon-greeting',  80);
+makeMoon('moon-prayer',    55);
+
+// ── Lantern builder ──────────────────────────────────────────────────────────
+function makeLantern(parentEl, size = 1, delayS = 0) {
+  const w = 60 * size, h = 90 * size;
+  const wrap = document.createElement('div');
+  wrap.className = 'lantern-wrap';
+  wrap.style.animation = `lanternFloat ${3 + rand(0,2)}s ${delayS}s ease-in-out infinite`;
+
+  // String
+  const str = document.createElement('div');
+  str.className = 'lantern-string';
+  str.style.height = 18 * size + 'px';
+  wrap.appendChild(str);
+
+  // Body
+  const body = document.createElement('div');
+  body.className = 'lantern-body';
+  Object.assign(body.style, {
+    width:  w + 'px',
+    height: h + 'px',
+    background: `radial-gradient(ellipse at 40% 35%, rgba(255,220,80,.95) 0%, rgba(230,140,0,.9) 50%, rgba(180,80,0,.85) 100%)`,
+    boxShadow: '0 0 30px 10px rgba(245,180,50,.4), inset 0 0 20px rgba(255,255,200,.3)',
+  });
+
+  // Highlight
+  const hl = document.createElement('div');
+  hl.className = 'lantern-highlight';
+  body.appendChild(hl);
+
+  // Horizontal lines
+  [20,40,60,80].forEach(pct => {
+    const l = document.createElement('div');
+    l.className = 'lantern-line-h';
+    l.style.top = pct + '%';
+    body.appendChild(l);
+  });
+  // Vertical lines
+  [25,50,75].forEach(pct => {
+    const l = document.createElement('div');
+    l.className = 'lantern-line-v';
+    l.style.left = pct + '%';
+    body.appendChild(l);
+  });
+
+  // Flame
+  const flame = document.createElement('div');
+  flame.className = 'lantern-flame';
+  Object.assign(flame.style, { width: 14*size+'px', height: 20*size+'px' });
+  body.appendChild(flame);
+
+  wrap.appendChild(body);
+
+  // Cap
+  const cap = document.createElement('div');
+  cap.className = 'lantern-cap';
+  Object.assign(cap.style, {
+    width:  w * 0.7 + 'px',
+    height: 12 * size + 'px',
+    background: 'linear-gradient(180deg,rgba(180,80,0,.9),rgba(120,40,0,.8))',
+  });
+  wrap.appendChild(cap);
+
+  // Tassels
+  const tw = document.createElement('div');
+  tw.className = 'lantern-tassel-wrap';
+  tw.style.gap = 4 * size + 'px';
+  [0,1,2].forEach(i => {
+    const t = document.createElement('div');
+    t.className = 'lantern-tassel';
+    Object.assign(t.style, {
+      width:  2 * size + 'px',
+      height: (20 * size + i * 6) + 'px',
+      background: 'linear-gradient(180deg, var(--gold-400), transparent)',
+      animationDuration:  (1.5 + i * 0.3) + 's',
+      animationDelay:     (i * 0.15) + 's',
+    });
+    tw.appendChild(t);
+  });
+  wrap.appendChild(tw);
+
+  parentEl.appendChild(wrap);
+  return wrap;
+}
+
+// Place hero lanterns
+makeLantern(document.getElementById('lantern-hl'),  0.9, 0);
+makeLantern(document.getElementById('lantern-hr'),  1.1, 0.8);
+makeLantern(document.getElementById('lantern-hbl'), 0.7, 1.5);
+makeLantern(document.getElementById('lantern-hbr'), 0.8, 0.4);
+
+// Traditions section
+makeLantern(document.getElementById('lantern-tl'), 0.6, 1);
+makeLantern(document.getElementById('lantern-tb'), 0.5, 2);
+
+// Prayer section bg lanterns
+const prayerBg = document.getElementById('lantern-bg-prayer');
+[
+  { left:'8%',  top:'12%' },
+  { right:'8%', top:'15%' },
+  { left:'22%', top:'60%' },
+  { right:'20%',top:'55%' },
+  { left:'48%', top:'5%'  },
+].forEach((pos, i) => {
+  const wrap = document.createElement('div');
+  wrap.style.cssText = `position:absolute;opacity:${0.25+i%3*0.1};`;
+  Object.entries(pos).forEach(([k,v]) => wrap.style[k] = v);
+  prayerBg.appendChild(wrap);
+  makeLantern(wrap, 0.5 + i%3*0.2, i * 0.7);
+});
+
+// Wishes cluster
+const wishCluster = document.getElementById('lantern-wishes-cluster');
+[[0.65,0],[0.85,0.5],[0.65,1]].forEach(([s,d]) => makeLantern(wishCluster, s, d));
+
+// Footer lanterns + moon
+const footerLanterns = document.getElementById('footer-lanterns');
+const fl1 = document.createElement('div'); fl1.style.opacity = '0.7'; footerLanterns.appendChild(fl1);
+makeLantern(fl1, 0.45, 0.3);
+const fm = document.createElement('div'); footerLanterns.appendChild(fm);
+makeMoon('footer-moon-placeholder', 52);
+// inline moon for footer
+fm.innerHTML = '';
+const fmWrap = document.createElement('div');
+fmWrap.className = 'moon-wrap';
+fmWrap.style.cssText = 'width:52px;height:52px;';
+fmWrap.innerHTML = `
+  <div class="moon-body"></div>
+  <div class="moon-shadow" style="top:5%;left:20%;width:90%;height:90%;"></div>
+  <div class="moon-star" style="top:22%;right:8%;font-size:${52*.22}px;">✦</div>
+`;
+fm.appendChild(fmWrap);
+const fl2 = document.createElement('div'); fl2.style.opacity = '0.7'; footerLanterns.appendChild(fl2);
+makeLantern(fl2, 0.45, 0.9);
+
+// ── Falling petals ────────────────────────────────────────────────────────────
+const petalsLayer = document.getElementById('petals-layer');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  const sz = rand(6, 18);
+  Object.assign(p.style, {
+    left:     rand(0,100) + '%',
+    top:      '-30px',
+    width:    sz + 'px',
+    height:   sz * 0.6 + 'px',
+    background: `rgba(245,200,66,${rand(0.08,0.2)})`,
+    animationDuration: rand(10,18) + 's',
+    animationDelay:    rand(0,10) + 's',
+    transform: `rotate(${rand(-30,30)}deg)`,
+  });
+  petalsLayer.appendChild(p);
+}
+
+// ── Traditions cards ──────────────────────────────────────────────────────────
+const traditions = [
+  { icon:'🕌', title:'Eid Prayer',      desc:'Muslims gather at dawn for a special congregational prayer, filling mosques and open grounds with a chorus of unity and devotion.' },
+  { icon:'🌙', title:'Moon Sighting',   desc:'The sacred ritual of sighting the crescent moon marks the end of Ramadan and heralds the dawn of Eid al-Fitr.' },
+  { icon:'🪔', title:'Illuminations',   desc:'Homes and streets are adorned with radiant lights, lanterns, and decorations that paint the night in gold and warmth.' },
+  { icon:'🍽️', title:'Festive Feasts',  desc:'Families share elaborate meals of Sheer Khurma, Biryani, and sweet delicacies that carry the flavors of heritage.' },
+  { icon:'💝', title:'Eidi Gifts',      desc:'Elders lovingly offer gifts of money and blessings to children — a cherished tradition that weaves generations together.' },
+  { icon:'👗', title:'New Attire',      desc:'Donning elegant new clothes symbolizes a fresh beginning — the outward expression of the inner renewal achieved through Ramadan.' },
+];
+const tradGrid = document.getElementById('trad-grid');
+traditions.forEach((t, i) => {
+  const card = document.createElement('div');
+  card.className = `card-hover reveal d${(i%5)+1}`;
+  card.style.cssText = `background:linear-gradient(135deg,rgba(10,22,40,.9) 0%,rgba(15,32,64,.7) 100%);
+    border:1px solid rgba(245,200,66,.15);border-radius:20px;padding:36px 28px;position:relative;overflow:hidden;`;
+  card.innerHTML = `
+    <div style="position:absolute;top:0;left:20%;right:20%;height:2px;
+      background:linear-gradient(90deg,transparent,rgba(245,200,66,.5),transparent);border-radius:2px;"></div>
+    <div style="font-size:2.8rem;margin-bottom:20px;">${t.icon}</div>
+    <h3 style="font-family:'Cinzel Decorative',serif;font-size:1rem;color:var(--gold-400);
+      margin-bottom:14px;letter-spacing:.05em;">${t.title}</h3>
+    <p style="color:rgba(253,246,227,.75);font-size:.95rem;line-height:1.85;font-weight:300;">${t.desc}</p>
+  `;
+  tradGrid.appendChild(card);
+  revObs.observe(card);
+});
+
+// ── Wishes cards ──────────────────────────────────────────────────────────────
+const wishes = [
+  { from:'To Every Heart',   text:'May this Eid bring you moments of pure joy that nestle forever in the folds of your memory, warm and luminous as a lantern in the night.' },
+  { from:'To Every Family',  text:'May your table be full, your laughter endless, and may every embrace shared today carry the weight of a thousand prayers answered.' },
+  { from:'To Every Soul',    text:'May the peace you found in the silent hours of Ramadan linger in your spirit long after the crescent moon has faded into dawn.' },
+  { from:'To Our World',     text:'May this season of giving birth empathy across every border, so that the spirit of Eid — unity, forgiveness, and hope — becomes our shared language.' },
+];
+const wishGrid = document.getElementById('wishes-grid');
+wishes.forEach((w, i) => {
+  const card = document.createElement('div');
+  card.className = `card-hover reveal d${i+1}`;
+  card.style.cssText = `background:linear-gradient(160deg,rgba(10,22,40,.95) 0%,rgba(26,48,88,.7) 100%);
+    border:1px solid rgba(245,200,66,.18);border-radius:24px;padding:40px 32px;position:relative;overflow:hidden;`;
+  card.innerHTML = `
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,transparent,rgba(245,200,66,${.3+i*.1}),transparent);"></div>
+    <div style="font-family:'Cinzel Decorative',serif;font-size:.7rem;color:var(--gold-400);
+      letter-spacing:.3em;text-transform:uppercase;margin-bottom:20px;opacity:.8;">${w.from}</div>
+    <div style="font-size:1.5rem;color:rgba(245,200,66,.3);margin-bottom:16px;font-family:Georgia,serif;">"</div>
+    <p style="color:rgba(253,246,227,.85);font-size:1rem;line-height:1.9;font-style:italic;font-weight:300;">${w.text}</p>
+    <div style="margin-top:24px;text-align:right;font-size:1.5rem;color:rgba(245,200,66,.3);font-family:Georgia,serif;">"</div>
+  `;
+  wishGrid.appendChild(card);
+  revObs.observe(card);
+});
+
+// ── Parallax (moon hero + prayer bg) ─────────────────────────────────────────
+const moonHero   = document.getElementById('moon-hero');
+const prayerBgEl = document.getElementById('lantern-bg-prayer');
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  if (moonHero)   moonHero.style.transform   = `translateY(${sy * 0.15}px)`;
+  if (prayerBgEl) prayerBgEl.style.transform = `translateY(${sy * 0.08}px)`;
+}, { passive: true });
+</script>
+</body>
+</html>
